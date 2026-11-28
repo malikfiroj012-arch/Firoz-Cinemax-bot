@@ -59,7 +59,7 @@ def save_user(user_id):
             json.dump(list(TOTAL_USERS), f)
     except Exception as e:
         print(f"Save user error: {e}")
-bot = Client("Film4youBot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
+bot = Client("@Firoz_cinemax_1_bot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 async def auto_delete_message(chat_id, message_id):
     await asyncio.sleep(7200)
     try:
@@ -82,7 +82,7 @@ async def start(client, message):
     if not is_admin:
         try:
             save_user(message.from_user.id)
-            notify_text = f"""✨ Film4You | New User Joined
+            notify_text = c"""✨@cinedatabese| New User Joined
 👤 User: {message.from_user.first_name}
 💬 Username: @{message.from_user.username if message.from_user.username else 'No username'}
 🆔 User ID: {message.from_user.id}
@@ -105,7 +105,7 @@ Hello {message.from_user.mention}!
 You need to join our channel to get the file.
 👇 Join channel and press Try Again"""
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📢 Join Channel - Film4You Official", url=FORCE_CHANNEL_LINK)],
+            [InlineKeyboardButton("📢 Join Channel - @firoz_cinemax1_bot", url=FORCE_CHANNEL_LINK)],
             [InlineKeyboardButton("🔄 Try Again", callback_data=f"try_{file_code}")]
         ])
         await message.reply(text=text, reply_markup=buttons)
@@ -133,27 +133,27 @@ You need to join our channel to get the file.
 Get all the latest movies with direct links here. Just open any file link and enjoy.
 💡 Want to request a movie? Join our group below!"""
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/film4youofficial")],
-            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/moviesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
-            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
-            [InlineKeyboardButton("🚀 Latest Updates", url="https://t.me/film4youofficial")]
+            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")],
+            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/Cinesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
+            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
+            [InlineKeyboardButton("🚀 Latest Updates", url="https://firoz_cinemax1_bot")]
         ])
         await message.reply(text=text, reply_markup=buttons, disable_web_page_preview=True)
 # ===== ADMIN COMMANDS =====
 @bot.on_message(filters.command("help") & filters.private)
 async def help_cmd(client, message):
-    text = """❓ How to Use Film4You Bot
-1. Join @film4youofficial
+    text = """❓ How to Use Firoz_cinemax_1_bot
+1. Join @firoz_cinemax1_bot
 2. Click on the movie link
 3. Bot will send you the file
 4. Forward / Save file within 2 Hours
 
-📢 Channel: @film4youofficial
-🎬 Request Group: @moviesearchingg
-📞 Contact Us: @iamsrm0"""
+📢 Channel: @firoz_cinemax1_bot
+🎬 Request Group: @Cinesearchingg
+📞 Contact Us: @Firozofficial"""
     buttons = InlineKeyboardMarkup([
-        [InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
-        [InlineKeyboardButton("📢 Main Channel", url="https://t.me/film4youofficial")]
+        [InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
+        [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")]
     ])
     await message.reply(text, reply_markup=buttons)
 @bot.on_message(filters.command("users") & filters.private & filters.user(ADMINS))
@@ -161,7 +161,7 @@ async def users_cmd(client, message):
     await message.reply(f"📊 Total Users: {len(TOTAL_USERS)}\n\n✅ Users are saved in Database - Will NOT reset on restart.")
 @bot.on_message(filters.command("stats") & filters.private & filters.user(ADMINS))
 async def stats_cmd(client, message):
-    await message.reply(f"📊 Film4You Bot Stats\n\n👥 Total Users: {len(TOTAL_USERS)}\n🎬 Bot Status: ✅ Online\n⚙️ Version: 4.0\n📢 Channel: @film4youofficial\n📞 Owner: @iamsrm0")
+    await message.reply(f"📊 Firoz_cinemax_1_bot Stats\n\n👥 Total Users: {len(TOTAL_USERS)}\n🎬 Bot Status: ✅ Online\n⚙️ Version: 4.0\n📢 Channel: @firoz_cinemax1_bot\n📞 Owner: @Firozofficial")
 @bot.on_message(filters.command("broadcast") & filters.private & filters.user(ADMINS))
 async def broadcast_cmd(client, message):
     if len(message.command) > 1:
@@ -233,17 +233,17 @@ async def save_and_gen_link(client, message):
 async def callbacks(client, query):
     if query.data == "about":
         text = """🎬 About Film4You Bot
-👑 Owner: @iamsrm0
-📢 Channel: @film4youofficial
-📞 Contact Us: @iamsrm0
+👑 Owner: @Firozofficial
+📢 Channel: @firoz_cinemax1_bot
+📞 Contact Us: @Firozofficial
 ⚙️ Version: 4.0"""
         await query.message.edit_text(text=text, reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
+            [InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
             [InlineKeyboardButton("🔙 Back", callback_data="back")]
         ]))
     elif query.data == "help":
         text = """❓ How to Use?
-1. Join @film4youofficial
+1. Join @
 2. Click on the movie link
 3. Bot will send you the file
 
@@ -257,11 +257,11 @@ async def callbacks(client, query):
 🎬 Welcome to Film4You Player Bot
 Get all the latest movies with direct links here.
 💡 Want to request a movie? Join our group below!"""
-        buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/film4youofficial")],
-            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/moviesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
-            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
-            [InlineKeyboardButton("🚀 Latest Updates", url="https://t.me/film4youofficial")]
+        buttons = InlineKeyboardMarkup(
+            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")],
+            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/Cinesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
+            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
+            [InlineKeyboardButton("🚀 Latest Updates", url="@firoz_cinemax1_bot")]
         ])
         await query.message.edit_text(text=text, reply_markup=buttons, disable_web_page_preview=True)
     elif query.data.startswith("try_"):
