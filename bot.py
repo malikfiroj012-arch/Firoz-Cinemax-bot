@@ -13,7 +13,7 @@ from pyrogram.errors import UserNotParticipant
 app = Flask(__name__)
 @app.route('/')
 def home():
-    return "firoz_cinemax1_bot is Alive!"
+    return "Cinemax Bot is Alive!"
 def run_web():
     app.run(host='0.0.0.0', port=10000)
 threading.Thread(target=run_web, daemon=True).start()
@@ -23,9 +23,9 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 DB_CHANNEL = int(os.environ.get("DB_CHANNEL"))
 ADMINS = [int(x) for x in os.environ.get("ADMINS", "").split()]
 MONGO_URI = os.environ.get("MONGO_URI")
-FORCE_CHANNEL = "@firoz_cinemax1_bot"
-FORCE_CHANNEL_LINK = "https://t.me/firoz_cinemax1_bot"
-OFFICIAL_FOOTER = "\n\n\n🔗 Main Channel: @Firoz_cinemax1_bot\n🔍 Search Group: @@Cinesearchingg"
+FORCE_CHANNEL = "max_bollywood"
+FORCE_CHANNEL_LINK = "https://t.me/max_bollywood"
+OFFICIAL_FOOTER = "\n\n\n🔗 Main Channel: @cinemaxofficial\n🔍 Search Group: @moviesearchingg"
 # ===== USERS PERSISTENT STORAGE - MongoDB + JSON Backup =====
 TOTAL_USERS = set()
 BROADCAST_MODE = set()
@@ -34,7 +34,7 @@ try:
     if MONGO_URI:
         from pymongo import MongoClient
         mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
-        db = mongo_client["Film4YouBot"]
+        db = mongo_client["CinemaxBot"]
         users_collection = db["users"]
         for doc in users_collection.find({}, {"_id": 1}):
             TOTAL_USERS.add(doc["_id"])
@@ -59,7 +59,7 @@ def save_user(user_id):
             json.dump(list(TOTAL_USERS), f)
     except Exception as e:
         print(f"Save user error: {e}")
-bot = Client("@Firoz_cinemax_1_bot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
+bot = Client("CinemaxBot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN)
 async def auto_delete_message(chat_id, message_id):
     await asyncio.sleep(7200)
     try:
@@ -82,7 +82,7 @@ async def start(client, message):
     if not is_admin:
         try:
             save_user(message.from_user.id)
-            notify_text = c"""✨@cinedatabese| New User Joined
+            notify_text = f"""✨ Cinemax | New User Joined
 👤 User: {message.from_user.first_name}
 💬 Username: @{message.from_user.username if message.from_user.username else 'No username'}
 🆔 User ID: {message.from_user.id}
@@ -100,12 +100,17 @@ async def start(client, message):
             file_code = message.command[1] if len(message.command) > 1 else "0"
         except:
             file_code = "0"
-        text = f"""🔰 Access Denied!
-Hello {message.from_user.mention}!
-You need to join our channel to get the file.
-👇 Join channel and press Try Again"""
+        text = f"""👋 Hello {message.from_user.mention}!
+
+🔒 Access Restricted
+
+To continue using this bot, you need to join our Main Channel first.
+
+📌 Please First Join Main Channel to unlock all movies & files.
+
+👇 Join below and press Try Again"""
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📢 Join Channel - @firoz_cinemax1_bot", url=FORCE_CHANNEL_LINK)],
+            [InlineKeyboardButton("📢 Join Main Channel", url=FORCE_CHANNEL_LINK)],
             [InlineKeyboardButton("🔄 Try Again", callback_data=f"try_{file_code}")]
         ])
         await message.reply(text=text, reply_markup=buttons)
@@ -129,31 +134,30 @@ You need to join our channel to get the file.
             await message.reply(f"❌ Error: {e}")
     else:
         text = f"""👋 Hello {message.from_user.mention}!
-🎬 Welcome to Film4You Player Bot
+🎬 Welcome to Cinemax Player Bot
 Get all the latest movies with direct links here. Just open any file link and enjoy.
 💡 Want to request a movie? Join our group below!"""
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")],
-            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/Cinesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
-            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
-            [InlineKeyboardButton("🚀 Latest Updates", url="https://firoz_cinemax1_bot")]
+            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/cinemaxofficial")],
+            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/moviesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
+            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
+            [InlineKeyboardButton("🚀 Latest Updates", url="https://t.me/cinemaxofficial")]
         ])
         await message.reply(text=text, reply_markup=buttons, disable_web_page_preview=True)
 # ===== ADMIN COMMANDS =====
 @bot.on_message(filters.command("help") & filters.private)
 async def help_cmd(client, message):
-    text = """❓ How to Use Firoz_cinemax_1_bot
-1. Join @firoz_cinemax1_bot
+    text = """❓ How to Use Cinemax Bot
+1. Join @cinemaxofficial
 2. Click on the movie link
 3. Bot will send you the file
 4. Forward / Save file within 2 Hours
-
-📢 Channel: @firoz_cinemax1_bot
-🎬 Request Group: @Cinesearchingg
-📞 Contact Us: @Firozofficial"""
+📢 Channel: @cinemaxofficial
+🎬 Request Group: @moviesearchingg
+📞 Contact Us: @iamsrm0"""
     buttons = InlineKeyboardMarkup([
-        [InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
-        [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")]
+        [InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
+        [InlineKeyboardButton("📢 Main Channel", url="https://t.me/cinemaxofficial")]
     ])
     await message.reply(text, reply_markup=buttons)
 @bot.on_message(filters.command("users") & filters.private & filters.user(ADMINS))
@@ -161,7 +165,7 @@ async def users_cmd(client, message):
     await message.reply(f"📊 Total Users: {len(TOTAL_USERS)}\n\n✅ Users are saved in Database - Will NOT reset on restart.")
 @bot.on_message(filters.command("stats") & filters.private & filters.user(ADMINS))
 async def stats_cmd(client, message):
-    await message.reply(f"📊 Firoz_cinemax_1_bot Stats\n\n👥 Total Users: {len(TOTAL_USERS)}\n🎬 Bot Status: ✅ Online\n⚙️ Version: 4.0\n📢 Channel: @firoz_cinemax1_bot\n📞 Owner: @Firozofficial")
+    await message.reply(f"📊 Cinemax Bot Stats\n\n👥 Total Users: {len(TOTAL_USERS)}\n🎬 Bot Status: ✅ Online\n⚙️ Version: 4.0\n📢 Channel: @cinemaxofficial\n📞 Owner: @iamsrm0")
 @bot.on_message(filters.command("broadcast") & filters.private & filters.user(ADMINS))
 async def broadcast_cmd(client, message):
     if len(message.command) > 1:
@@ -232,21 +236,20 @@ async def save_and_gen_link(client, message):
 @bot.on_callback_query()
 async def callbacks(client, query):
     if query.data == "about":
-        text = """🎬 About Film4You Bot
-👑 Owner: @Firozofficial
-📢 Channel: @firoz_cinemax1_bot
-📞 Contact Us: @Firozofficial
+        text = """🎬 About Cinemax Bot
+👑 Owner: @iamsrm0
+📢 Channel: @cinemaxofficial
+📞 Contact Us: @iamsrm0
 ⚙️ Version: 4.0"""
         await query.message.edit_text(text=text, reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
+            [InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
             [InlineKeyboardButton("🔙 Back", callback_data="back")]
         ]))
     elif query.data == "help":
         text = """❓ How to Use?
-1. Join @
+1. Join @cinemaxofficial
 2. Click on the movie link
 3. Bot will send you the file
-
 📞 Any Problem? Contact: @iamsrm0"""
         await query.message.edit_text(text=text, reply_markup=InlineKeyboardMarkup([
             [InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
@@ -254,14 +257,14 @@ async def callbacks(client, query):
         ]))
     elif query.data == "back":
         text = f"""👋 Hello {query.from_user.mention}!
-🎬 Welcome to Film4You Player Bot
+🎬 Welcome to Cinemax Player Bot
 Get all the latest movies with direct links here.
 💡 Want to request a movie? Join our group below!"""
-        buttons = InlineKeyboardMarkup(
-            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/firoz_cinemax1_bot")],
-            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/Cinesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
-            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/Firozofficial")],
-            [InlineKeyboardButton("🚀 Latest Updates", url="@firoz_cinemax1_bot")]
+        buttons = InlineKeyboardMarkup([
+            [InlineKeyboardButton("📢 Main Channel", url="https://t.me/cinemaxofficial")],
+            [InlineKeyboardButton("🎬 Join Request Group", url="https://t.me/moviesearchingg"), InlineKeyboardButton("ℹ️ About", callback_data="about")],
+            [InlineKeyboardButton("❓ Help", callback_data="help"), InlineKeyboardButton("📞 Contact Us", url="https://t.me/iamsrm0")],
+            [InlineKeyboardButton("🚀 Latest Updates", url="https://t.me/cinemaxofficial")]
         ])
         await query.message.edit_text(text=text, reply_markup=buttons, disable_web_page_preview=True)
     elif query.data.startswith("try_"):
@@ -276,14 +279,4 @@ Get all the latest movies with direct links here.
             try:
                 base64_string = file_code
                 base64_string += "=" * (-len(base64_string) % 4)
-                decoded = base64.urlsafe_b64decode(base64_string).decode()
-                file_id = int(decoded)
-                msg = await client.get_messages(DB_CHANNEL, file_id)
-                original_caption = msg.caption if msg.caption else ""
-                new_caption = original_caption + OFFICIAL_FOOTER
-                sent_msg = await msg.copy(query.message.chat.id, caption=new_caption)
-                await query.message.reply("⚠️ File Auto-Delete Enabled\n\nThis file will be automatically deleted in 2 Hours to avoid copyright issues.\n📌 Please forward / save it to your Saved Messages.")
-                asyncio.create_task(auto_delete_message(query.message.chat.id, sent_msg.id))
-            except Exception as e:
-                await query.message.reply(f"❌ Error: {e}")
-bot.run()
+                decoded = base64
