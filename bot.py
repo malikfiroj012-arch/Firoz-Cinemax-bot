@@ -23,9 +23,9 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 DB_CHANNEL = int(os.environ.get("DB_CHANNEL"))
 ADMINS = [int(x) for x in os.environ.get("ADMINS", "").split()]
 MONGO_URI = os.environ.get("MONGO_URI")
-FORCE_CHANNEL = "film4youofficial"
-FORCE_CHANNEL_LINK = "https://t.me/film4youofficial"
-OFFICIAL_FOOTER = "\n\n\n🔗 Main Channel: @film4youofficial\n🔍 Search Group: @moviesearchingg"
+FORCE_CHANNEL = "@firoz_cinemax1_bot"
+FORCE_CHANNEL_LINK = "https://t.me/firoz_cinemax1_bot"
+OFFICIAL_FOOTER = "\n\n\n🔗 Main Channel: @Firoz_cinemax1_bot\n🔍 Search Group: @@Cinesearchingg"
 # ===== USERS PERSISTENT STORAGE - MongoDB + JSON Backup =====
 TOTAL_USERS = set()
 BROADCAST_MODE = set()
